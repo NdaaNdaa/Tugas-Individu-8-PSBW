@@ -1,4 +1,5 @@
 import os
+import tempfile
 from functools import wraps
 
 from flask import (
@@ -20,15 +21,27 @@ from forms import LoginForm, MahasiswaForm
 # 1. INISIALISASI APLIKASI
 # ==========================================
 
-app = Flask(__name__)
-app.config.from_object(Config)
+# Menentukan lokasi instance secara otomatis
+instance_dir = os.path.join(
+    tempfile.gettempdir(),
+    "siakad-instance"
+)
 
-# Memastikan folder instance tersedia
+# Inisialisasi Flask (cukup satu kali)
+app = Flask(
+    __name__,
+    instance_path=instance_dir
+)
+
 os.makedirs(app.instance_path, exist_ok=True)
+
+# Memuat konfigurasi dari config.py
+app.config.from_object(Config)
 
 # Menghubungkan database dan JWT dengan Flask
 db.init_app(app)
 jwt = JWTManager(app)
+
 
 
 # ==========================================
