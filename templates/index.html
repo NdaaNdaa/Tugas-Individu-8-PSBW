@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard SIAKAD
+{% endblock %}
+
+{% block content %}
+
+<!-- Notifikasi Selamat Datang -->
+{% with messages = get_flashed_messages(category_filter=["welcome"]) %}
+    {% for message in messages %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+<!-- Notifikasi Akses Ditolak -->
+{% with messages = get_flashed_messages(category_filter=["access_denied"]) %}
+    {% for message in messages %}
+        <div class="alert alert-warning alert-dismissible fade show"
+             role="alert">
+            {{ message }}
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    {% endfor %}
+{% endwith %}
+
+<!-- Sambutan Dashboard -->
+<div class="welcome-section mb-4">
+
+    <h1 class="welcome-title fw-bold mb-2">
+        Selamat Datang, {{ session.get("username") }}!
+    </h1>
+
+    <p class="welcome-description text-muted mb-0">
+        Anda login sebagai {{ session.get("role") }}.
+        Berikut ringkasan informasi akademik pada Sistem Informasi Akademik.
+    </p>
+
+</div>
+
+<!-- Statistik Akademik -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Mahasiswa</h5>
+                <h2 class="fw-bold text-primary mb-0 stat-number">
+                    {{ total_mahasiswa }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Mata Kuliah</h5>
+                <h2 class="fw-bold text-success mb-0 stat-number">
+                    {{ total_matkul }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Data Nilai</h5>
+                <h2 class="fw-bold text-warning mb-0 stat-number">
+                    {{ total_nilai }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Tabel Mahasiswa Terbaru -->
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <h2 class="fw-bold mb-3">Mahasiswa Terbaru</h2>
+
+        <p class="text-muted">
+            Daftar mahasiswa yang terdaftar dalam Sistem Informasi Akademik.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-striped table-hover align-middle mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>No</th>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                        <th>Program Studi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for mahasiswa in data_mahasiswa %}
+
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ mahasiswa["NIM"] }}</td>
+                        <td>{{ mahasiswa["Nama"] }}</td>
+                        <td>{{ mahasiswa["Prodi"] }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">
+                            Belum ada data mahasiswa.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

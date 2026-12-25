@@ -1,0 +1,357 @@
+/* Mengatur font dan warna latar belakang halaman. */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Memberikan garis bawah dan jarak pada judul bagian. */
+h2 {
+    border-bottom: 3px solid #0d6efd;
+    padding-bottom: 10px;
+    padding-top: 15px;
+    color: #212529;
+}
+
+/* Mengatur tampilan dasar tabel dan garis pembatas. */
+table {
+    border: 1px solid #dee2e6;
+    background-color: #ffffff;
+}
+
+th {
+    background-color: #e9ecef !important;
+    border: 1px solid #dee2e6 !important;
+}
+
+td {
+    border: 1px solid #dee2e6 !important;
+}
+
+/* Memberikan warna khusus pada teks dan latar IPK. */
+.ipk-box h1 {
+    color: #0d6efd;
+}
+
+/* Menyembunyikan tabel ketika class ini aktif. */
+.sembunyikan {
+    display: none;
+}
+
+/* Menyembunyikan pesan pencarian pada awal halaman. */
+#pesanHasil {
+    display: none;
+}
+
+/* Membedakan pesan validasi gagal dan berhasil. */
+.pesan-error {
+    color: #dc3545;
+}
+
+.pesan-sukses {
+    color: #198754;
+}
+
+/* Menghilangkan Garis bawah pada angka Statistik */
+.stat-number {
+    border-bottom: none;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* Mengatur Tampilan Welcome Section */
+.welcome-section {
+    background-color: #ffffff;
+    border-left: 5px solid #0d6efd;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Mengatur Ukuran dan Warna Judul Sambutan */
+.welcome-title {
+    color: #212529;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+/* Mengatur Deskripsi Sambutan */
+.welcome-description {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+@media(max-width: 576px) {
+    .welcome-section {
+        padding:18px;
+    }
+
+    .welcome-description {
+        font-size: 0.9rem;
+    }
+}
+
+/* DASHBOARD LAYOUT */
+
+/* Mengatur susunan Sidebar dan Main Area */
+.dashboard-layout {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+
+/* Mengatur Tampilan Sidebar */
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: #1e293b;
+    color: #ffffff;
+    padding: 24px 16px;
+    flex-shrink: 0;
+}
+
+/* Identitas Aplikasi */
+.sidebar-brand {
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 12px;
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* Mengatur Susuan Navigasi */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Tampilan Setiap Menu Navigasi */
+.sidebar-nav .nav-link:hover {
+    background-color: #334155;
+    color: #ffffff;
+}
+
+/* Menandai Halaman yang Sedang Aktif */
+.sidebar-nav .nav-link.active {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+/* MAIN AREA */
+
+/* Area Utama di Sebelah Sidebar */
+.main-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TOP NAVBAR */
+
+/* Tampilan Navigasi Bagian Atas */
+.top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: #ffffff;
+    padding: 18px 30px;
+
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* Judul Sistem */
+.navbar-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #212529;
+}
+
+/* Identitas Administrator */
+.navbar-admin {
+    font-size: 0.95rem;
+    color: #405057;
+    background-color: #f1f5f9;
+    padding: 8px 14px;
+    border-radius: 20px;
+}
+
+/* KONTEN HALAMAN */    
+
+/* Area untuk Menampilkan isi Setiap Halaman */
+.page-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+/* DESAIN RESPONSIF */
+
+/* Penyesuaian untuk Tablet & Smartphone */
+@media(max-width: 768px) {
+
+    /* Sidebar berubah Menjadi Bagian Atas */
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 12px;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 12px;
+    }
+
+    /* Menu Navigasi menjadi Horizontal */
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sidebar .nav-link {
+        padding: 10px 12px;
+    }
+
+    /* Mengurangi Jarak Konten */
+    .page-content {
+        padding: 18px;
+    }
+
+    .top-navbar {
+        padding: 16px 18px;
+    }
+}
+
+/* Penyesuaian Khusus Smartphone */
+@media(max-width: 576px) {
+    .top-navbar{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .page-content {
+        padding: 14px;
+    }
+}
+
+/* Welcome Notification */
+.welcome-notification {
+
+    /* Memposisikan Notifikasi di Tengah Layar */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    /* Desain Notifikasi */
+    background: rgba(20, 28, 42, 0.95);
+    color: #ffffff;
+    padding: 25px 40px;
+    border: 1px solid #6c8fc7;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+
+    /* Mengatur Tampilan Teks */
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+
+    /* Memastikan Notifikasi berada diatas Elemen lain */
+    z-index: 9999;
+
+    /* Menjalankan Animasi Otomatis */
+    animation: welcome-lifecycle 4s ease forwards;
+}
+
+/* Animasi Muncul, Bertahan, lalu Menghilang */
+@keyframes welcome-lifecycle {
+
+    /* Kondisi Awal : Tidak Terlihat */
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.95);
+    }
+
+    /* Kondisi Mulai Terlihat */
+    10% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Kondisi Tetap Terlihat */
+    80% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Kondisi Menghilang */
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.98);
+    }
+}
+
+/* Success Notification */
+.success-notification {
+
+    /* Memposisikan Notifikasi di Kanan Atas */
+    position: fixed;
+    top: 20px;
+    right: 24px;
+
+    /* Desain Notifikasi */
+    background: rgba(20, 28, 42, 0.95);
+    color: #ffffff;
+    padding: 25px 40px;
+    border: 1px solid #6c8fc7;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+
+    /* Mengatur Tampilan Teks */
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+
+    /* Memastikan Notifikasi berada di atas Elemen lain */
+    z-index: 9999;
+
+    /* Menjalankan Animasi Otomatis */
+    animation: success-lifecycle 4s ease forwards;
+
+}
+
+/* Animasi Success Notification */
+@keyframes success-lifecycle {
+
+    /* Kondisi Awal : Tidak Terlihat */
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    /* Kondisi Mulai Terlihat */
+    10% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Kondisi Tetap Terlihat */
+    80% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Kondisi Menghilang */
+    100% {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+}

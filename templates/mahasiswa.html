@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}
+Data Mahasiswa
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Form Tambah Mahasiswa -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h4 class="mb-0">Form Tambah Mahasiswa</h4>
+        </div>
+
+        <div class="card-body">
+
+            {% with messages = get_flashed_messages(category_filter=["success"]) %}
+                {% for message in messages %}
+                    <div class="alert alert-success">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ form.nim.label(class="form-label") }}
+                    {{ form.nim(class="form-control") }}
+
+                    {% for error in form.nim.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.nama.label(class="form-label") }}
+                    {{ form.nama(class="form-control") }}
+
+                    {% for error in form.nama.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email(class="form-control") }}
+
+                    {% for error in form.email.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.prodi.label(class="form-label") }}
+                    {{ form.prodi(class="form-control") }}
+
+                    {% for error in form.prodi.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                {{ form.submit(class="btn btn-primary") }}
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- Tabel Data Mahasiswa -->
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h4 class="fw-bold mb-3">Daftar Mahasiswa</h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-striped table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>No</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>Program Studi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for mahasiswa in data_mahasiswa %}
+
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ mahasiswa.nim }}</td>
+                            <td>{{ mahasiswa.nama }}</td>
+                            <td>{{ mahasiswa.email }}</td>
+                            <td>{{ mahasiswa.prodi }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                Belum ada data mahasiswa.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

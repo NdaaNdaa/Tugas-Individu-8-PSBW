@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Profil Data Diri{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head %}{% endblock %}
+
+</head>
+
+<body>
+
+    <!-- Layout Utama Dashboard -->
+    <div class="dashboard-layout">
+
+        <!-- Sidebar : Menampung identitas aplikasi dan menu navigasi -->
+        <aside class="sidebar">
+   
+            <!-- Identitas Aplikasi / Logo  -->
+            <div class="sidebar-brand">
+                SIAKAD ADMIN
+            </div>
+
+             <!-- Navigasi Sidebar -->
+            <nav class="sidebar-nav">
+
+    <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}"
+       href="{{ url_for('beranda') }}">
+        Dashboard
+    </a>
+
+    {% if session.get("role") == "Admin" %}
+
+    <a class="nav-link {% if active_page == 'mahasiswa' %}active{% endif %}"
+       href="{{ url_for('halaman_mahasiswa') }}">
+        Data Mahasiswa
+    </a>
+
+    <a class="nav-link {% if active_page == 'nilai' %}active{% endif %}"
+       href="{{ url_for('halaman_nilai') }}">
+        Data Nilai
+    </a>
+
+    {% endif %}
+
+</nav>
+
+        </aside>
+
+        <!-- Main Area : Menampung Navbar dan konten halaman -->
+         <div class="main-area">
+
+            <!-- Top Navbar : Menampilkan identitas sistem dan administrator -->
+             <nav class="top-navbar">
+
+                <div class="navbar-title">
+                    Sistem Informasi Akademik
+                </div>
+
+                <div class="navbar-admin">
+    <span>{{ session.get("username") }}</span>
+    <span class="badge bg-primary">
+        {{ session.get("role") }}
+    </span>
+
+    <a href="{{ url_for('logout') }}"
+       class="btn btn-outline-danger btn-sm ms-2">
+        Logout
+    </a>
+</div>
+
+             </nav>
+
+            <!-- Page Content: Menampilkan isi dari setiap halaman -->
+              <main class="page-content">
+
+                {% block content %}{% endblock %}
+
+              </main>
+
+         </div>
+
+    </div>
+
+    <!-- JQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js' )}}" defer></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>
