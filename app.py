@@ -341,11 +341,10 @@ def protected_api():
 # 10. MENJALANKAN APLIKASI
 # ==========================================
 
-with app.app_context():
-    seed_database()
-
-
 if __name__ == "__main__":
+    with app.app_context():
+        seed_database()
+
     app.run(
         debug=os.getenv("FLASK_DEBUG", "False").lower() == "true"
     )

@@ -12,7 +12,7 @@ class Config:
     # Secret key untuk JWT
     JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
 
-        # Konfigurasi database
+    # Konfigurasi database
     database_url = os.getenv(
         "DATABASE_URL",
         "sqlite:///siakad.db"
@@ -33,8 +33,6 @@ class Config:
         )
 
     SQLALCHEMY_DATABASE_URI = database_url
-
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
